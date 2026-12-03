@@ -8,6 +8,9 @@ public class Student {
 	private ArrayList<String> modules = new ArrayList<>();
 	private ArrayList<TimeSlot> availability = new ArrayList<>();
 	
+	private ArrayList<Student> sentRequests = new ArrayList<>();
+	private ArrayList<Student> incomingRequests = new ArrayList<>();
+	
 	public Student(String name, String email, String course) {
 		this.name= name;
 		this.email= email;
@@ -52,15 +55,34 @@ public class Student {
 	    }
 	    return count;
 	}
+	
+	public boolean hasSentRequestTo(Student other) {
+	    return sentRequests.contains(other);
+	}
+
+	public void sendRequestTo(Student other) {
+	    sentRequests.add(other);
+	    other.incomingRequests.add(this);
+	}
+
+	public ArrayList<Student> getIncomingRequests() {
+	    return incomingRequests;
+	}
+	
 	public void addSlot(TimeSlot slot) {
 		availability.add(slot);
 	}
+	
 	
 	public String getProfileText() {
 		String response = "Name: "+name+"\nEmail:"+email+"\nCourse:"+course+"\nModules: "+modules+"\nAvailability:";
 		
 		for (TimeSlot slot: availability) {
 			response +="\n "+slot;
+		}
+		response += "\nPending requests:";
+		for (Student s : incomingRequests) {
+		    response += "\n  " + s;
 		}
 		return response;
 	}
