@@ -33,6 +33,8 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	
 	private JButton rankButton;
 	
+	private JButton requestButton;
+	
 	public StudyUpGUI() {
 		super("StudyUp");
 		setSize(700, 520);
@@ -121,6 +123,12 @@ public class StudyUpGUI extends JFrame implements ActionListener{
         rankButton.addActionListener(this);
         rankPanel.add(rankButton);
         bottomPanel.add(rankPanel);
+        
+        JPanel requestPanel = new JPanel(new FlowLayout());
+        requestButton = new JButton("Send Request");
+        requestButton.addActionListener(this);
+        requestPanel.add(requestButton);
+        bottomPanel.add(requestPanel);
         
         setVisible(true);
 	}
@@ -299,6 +307,29 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	        }
 	        profileArea.setText(results);
 	    
+	    }if (e.getSource() == requestButton) {
+	        Student me = getSelectedStudent();
+	        if (me == null) {
+	            return;
+	        }
+
+	        String email = JOptionPane.showInputDialog(this, "Enter the email of the student to connect with:");
+	        if (email == null || email.trim().isEmpty()) {
+	            return;
+	        }
+
+	        Student target = findByEmail(email.trim());
+	        if (target == null) {
+	            JOptionPane.showMessageDialog(this, "No student found with that email.");
+	            return;
+	        }
+	        if (target == me) {
+	            JOptionPane.showMessageDialog(this, "You can't send a request to yourself.");
+	            return;
+	        }
+
+	        me.sendRequestTo(target);
+	        JOptionPane.showMessageDialog(this, "Request sent to " + target.getName() + ".");
 	    }//next if from here
 	    		
 	    	}
