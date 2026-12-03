@@ -327,6 +327,14 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	            JOptionPane.showMessageDialog(this, "You can't send a request to yourself.");
 	            return;
 	        }
+	        if (me.countSharedModules(target) == 0) {
+	            JOptionPane.showMessageDialog(this, "That student isn't one of your matches (no shared modules).");
+	            return;
+	        }
+	        if (me.hasSentRequestTo(target)) {
+	            JOptionPane.showMessageDialog(this, "You've already sent a request to that student.");
+	            return;
+	        }
 
 	        me.sendRequestTo(target);
 	        JOptionPane.showMessageDialog(this, "Request sent to " + target.getName() + ".");
