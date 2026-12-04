@@ -11,6 +11,8 @@ public class Student {
 	private ArrayList<Student> sentRequests = new ArrayList<>();
 	private ArrayList<Student> incomingRequests = new ArrayList<>();
 	
+	private ArrayList<Student> connections = new ArrayList<>();
+	
 	public Student(String name, String email, String course) {
 		this.name= name;
 		this.email= email;
@@ -67,6 +69,26 @@ public class Student {
 
 	public ArrayList<Student> getIncomingRequests() {
 	    return incomingRequests;
+	}
+	
+	public ArrayList<Student> getConnections() {
+	    return connections;
+	}
+
+	public boolean isConnectedTo(Student other) {
+	    return connections.contains(other);
+	}
+
+	public void acceptRequestFrom(Student other) {
+	    incomingRequests.remove(other);
+	    other.sentRequests.remove(this);
+	    connections.add(other);
+	    other.connections.add(this);
+	}
+
+	public void declineRequestFrom(Student other) {
+	    incomingRequests.remove(other);
+	    other.sentRequests.remove(this);
 	}
 	
 	public void addSlot(TimeSlot slot) {
