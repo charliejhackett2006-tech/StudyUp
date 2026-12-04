@@ -133,6 +133,12 @@ public class StudyUpGUI extends JFrame implements ActionListener{
         requestPanel.add(requestButton);
         bottomPanel.add(requestPanel);
         
+        JPanel responsePanel = new JPanel(new FlowLayout());
+        acceptButton = new JButton("Accept Request");
+        acceptButton.addActionListener(this);
+        responsePanel.add(acceptButton);
+        bottomPanel.add(responsePanel);
+        
         setVisible(true);
 	}
 
@@ -354,6 +360,21 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 
 	        me.sendRequestTo(target);
 	        JOptionPane.showMessageDialog(this, "Request sent to " + target.getName() + ".");
+	        
+	    }if (e.getSource() == acceptButton) {
+	        Student me = getSelectedStudent();
+	        if (me == null) {
+	            return;
+	        }
+
+	        Student from = chooseIncomingRequest(me);
+	        if (from == null) {
+	            return;
+	        }
+
+	        me.acceptRequestFrom(from);
+	        JOptionPane.showMessageDialog(this, "You are now connected with " + from.getName() + ".");
+	        profileArea.setText(me.getProfileText());
 	    }//next if from here
 	    		
 	    	}
