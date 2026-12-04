@@ -35,6 +35,9 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	
 	private JButton requestButton;
 	
+	private JButton acceptButton;
+	private JButton declineButton;
+	
 	public StudyUpGUI() {
 		super("StudyUp");
 		setSize(700, 520);
@@ -154,6 +157,19 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	    }
 	    return selected;
 	}
+	
+	private Student chooseIncomingRequest(Student me) {
+	    if (me.getIncomingRequests().isEmpty()) {
+	        JOptionPane.showMessageDialog(this, "You have no pending requests.");
+	        return null;
+	    }
+
+	    Object choice = JOptionPane.showInputDialog(this, "Choose a request:", "Incoming requests",
+	            JOptionPane.PLAIN_MESSAGE, null, me.getIncomingRequests().toArray(), null);
+
+	    return (Student) choice;
+	}
+	
 	@Override
 	public void actionPerformed(ActionEvent e) {
 	    if (e.getSource() == createButton) {
