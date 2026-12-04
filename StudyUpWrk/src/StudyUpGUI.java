@@ -138,6 +138,9 @@ public class StudyUpGUI extends JFrame implements ActionListener{
         acceptButton.addActionListener(this);
         responsePanel.add(acceptButton);
         bottomPanel.add(responsePanel);
+        declineButton = new JButton("Decline Request");
+        declineButton.addActionListener(this);
+        responsePanel.add(declineButton);
         
         setVisible(true);
 	}
@@ -374,6 +377,21 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 
 	        me.acceptRequestFrom(from);
 	        JOptionPane.showMessageDialog(this, "You are now connected with " + from.getName() + ".");
+	        profileArea.setText(me.getProfileText());
+	        
+	    }if (e.getSource() == declineButton) {
+	        Student me = getSelectedStudent();
+	        if (me == null) {
+	            return;
+	        }
+
+	        Student from = chooseIncomingRequest(me);
+	        if (from == null) {
+	            return;
+	        }
+
+	        me.declineRequestFrom(from);
+	        JOptionPane.showMessageDialog(this, "Request from " + from.getName() + " declined.");
 	        profileArea.setText(me.getProfileText());
 	    }//next if from here
 	    		
