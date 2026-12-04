@@ -360,6 +360,10 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	            JOptionPane.showMessageDialog(this, "You've already sent a request to that student.");
 	            return;
 	        }
+	        if (me.isConnectedTo(target)) {
+	            JOptionPane.showMessageDialog(this, "You're already connected with that student.");
+	            return;
+	        }
 
 	        me.sendRequestTo(target);
 	        JOptionPane.showMessageDialog(this, "Request sent to " + target.getName() + ".");
