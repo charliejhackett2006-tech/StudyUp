@@ -91,6 +91,29 @@ public class Student {
 	    other.sentRequests.remove(this);
 	}
 	
+	public ArrayList<String> getSharedModules(Student other) {
+	    ArrayList<String> shared = new ArrayList<>();
+	    for (String m : modules) {
+	        if (other.hasModule(m)) {
+	            shared.add(m);
+	        }
+	    }
+	    return shared;
+	}
+
+	public String getStudyPartnersText() {
+	    if (connections.isEmpty()) {
+	        return "You have no study partners yet.";
+	    }
+
+	    String text = "My study partners:";
+	    for (Student partner : connections) {
+	        text += "\n  " + partner.getName() + " | " + partner.getEmail()
+	                + " | shared modules: " + getSharedModules(partner);
+	    }
+	    return text;
+	}
+	
 	public void addSlot(TimeSlot slot) {
 		availability.add(slot);
 	}
