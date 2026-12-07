@@ -4,7 +4,6 @@ import java.awt.event.*;
 import java.io.*;
 import java.util.ArrayList;
 
-
 public class StudyUpGUI extends JFrame implements ActionListener{
 	
 	private JTextField nameField;
@@ -150,6 +149,7 @@ public class StudyUpGUI extends JFrame implements ActionListener{
         partnersPanel.add(partnersButton);
         bottomPanel.add(partnersPanel);
         
+        loadStudents();
         setVisible(true);
 	}
 
@@ -187,6 +187,35 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	    return (Student) choice;
 	}
 	
+	private void saveStudents() {
+	    try (FileOutputStream fos = new FileOutputStream("students.dat");
+	         ObjectOutputStream oos = new ObjectOutputStream(fos)) {
+
+	        oos.writeObject(studentList);
+
+	    } catch (IOException ex) {
+	        ex.printStackTrace();
+	    }
+	}
+
+	@SuppressWarnings("unchecked")
+	private void loadStudents() {
+	    File file = new File("students.dat");
+	    if (!file.exists()) {
+	        return;
+	    }
+
+	    try (FileInputStream fis = new FileInputStream(file);
+	         ObjectInputStream ois = new ObjectInputStream(fis)) {
+
+	        studentList = (ArrayList<Student>) ois.readObject();
+	        refreshList();
+
+	    } catch (IOException | ClassNotFoundException ex) {
+	        ex.printStackTrace();
+	    }
+	}
+	
 	@Override
 	public void actionPerformed(ActionEvent e) {
 	    if (e.getSource() == createButton) {
@@ -206,6 +235,7 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	        Student student = new Student(name, email, course);
 	        studentList.add(student);
 	        refreshList();
+	        saveStudents();//saving
 
 	        nameField.setText("");
 	        emailField.setText("");
@@ -235,6 +265,8 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	        selected.addModule(module);
 	        moduleField.setText("");
 	        profileArea.setText(selected.getProfileText());
+	        saveStudents();//saving
+	        
 	    }if (e.getSource() == removeModuleButton) {
 	        Student selected = getSelectedStudent();
 	        if (selected == null) {
@@ -245,6 +277,7 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	        if (selected.removeModule(module)) {
 	            moduleField.setText("");
 	            profileArea.setText(selected.getProfileText());
+	            saveStudents();//saving
 	        } else {
 	            JOptionPane.showMessageDialog(this, "That student doesn't have that module.");
 	        }
@@ -270,6 +303,7 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	    	            startField.setText("");
 	    	            endField.setText("");
 	    	            profileArea.setText(selected.getProfileText());
+	    	            saveStudents();//saving
 	    	        }
 	    	    } catch (NumberFormatException ex) {
 	    	        JOptionPane.showMessageDialog(this, "Enter the hours as whole numbers.");
@@ -374,6 +408,7 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	        }
 
 	        me.sendRequestTo(target);
+	        saveStudents();//saving
 	        JOptionPane.showMessageDialog(this, "Request sent to " + target.getName() + ".");
 	        
 	    }if (e.getSource() == acceptButton) {
@@ -388,6 +423,7 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	        }
 
 	        me.acceptRequestFrom(from);
+	        saveStudents();//saving
 	        JOptionPane.showMessageDialog(this, "You are now connected with " + from.getName() + ".");
 	        profileArea.setText(me.getProfileText());
 	        
@@ -403,6 +439,7 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	        }
 
 	        me.declineRequestFrom(from);
+	        saveStudents();//saving
 	        JOptionPane.showMessageDialog(this, "Request from " + from.getName() + " declined.");
 	        profileArea.setText(me.getProfileText());
 	    }
