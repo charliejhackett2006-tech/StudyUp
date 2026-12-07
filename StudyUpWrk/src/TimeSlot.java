@@ -1,5 +1,5 @@
-
-public class TimeSlot {
+import java.io.Serializable;
+public class TimeSlot implements Serializable {
 	private String day;
 	private int startHour;
 	private int endHour;
