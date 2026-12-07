@@ -103,7 +103,7 @@ public class Student {
 
 	public String getStudyPartnersText() {
 	    if (connections.isEmpty()) {
-	        return "You have no study partners yet.";
+	        return "You dont have any study partners";
 	    }
 
 	    String text = "My study partners:";
