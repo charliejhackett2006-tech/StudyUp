@@ -1,5 +1,6 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import org.junit.jupiter.api.Test;
 
@@ -84,4 +85,109 @@ public class StudentTest {
         assertEquals("You have no study partners yet.", alicesList);
         assertEquals("You have no study partners yet.", bobsList);
     }
+    
+    @Test
+    void testAcceptConnectsBothStudents() {
+        // Arrange
+        Student alice = new Student("Alice", "alice@mail.com", "Computing");
+        Student bob = new Student("Bob", "bob@mail.com", "Computing");
+        alice.sendRequestTo(bob);
+
+        // Act
+        bob.acceptRequestFrom(alice);
+
+        // Assert
+        assertTrue(alice.isConnectedTo(bob));
+        assertTrue(bob.isConnectedTo(alice));
+    }
+
+    @Test
+    void testAcceptRemovesPendingRequest() {
+        // Arrange
+        Student alice = new Student("Alice", "alice@mail.com", "Computing");
+        Student bob = new Student("Bob", "bob@mail.com", "Computing");
+        alice.sendRequestTo(bob);
+
+        // Act
+        bob.acceptRequestFrom(alice);
+
+        // Assert
+        assertEquals(0, bob.getIncomingRequests().size());
+    }
+
+    @Test
+    void testDeclineDoesNotConnect() {
+        // Arrange
+        Student alice = new Student("Alice", "alice@mail.com", "Computing");
+        Student bob = new Student("Bob", "bob@mail.com", "Computing");
+        alice.sendRequestTo(bob);
+
+        // Act
+        bob.declineRequestFrom(alice);
+
+        // Assert
+        assertFalse(alice.isConnectedTo(bob));
+        assertEquals(0, bob.getIncomingRequests().size());
+    }
+
+    @Test
+    void testDeclineAllowsNewRequest() {
+        // Arrange
+        Student alice = new Student("Alice", "alice@mail.com", "Computing");
+        Student bob = new Student("Bob", "bob@mail.com", "Computing");
+        alice.sendRequestTo(bob);
+
+        // Act
+        bob.declineRequestFrom(alice);
+
+        // Assert
+        assertFalse(alice.hasSentRequestTo(bob));
+    }
+
+    @Test
+    void testSharedModulesCount() {
+        // Arrange
+        Student alice = new Student("Alice", "alice@mail.com", "Computing");
+        Student bob = new Student("Bob", "bob@mail.com", "Computing");
+        alice.addModule("COMP101");
+        alice.addModule("COMP102");
+        bob.addModule("COMP101");
+
+        // Act
+        int result = alice.countSharedModules(bob);
+
+        // Assert
+        assertEquals(1, result);
+    }
+
+    @Test
+    void testOverlappingSlotsCounted() {
+        // Arrange
+        Student alice = new Student("Alice", "alice@mail.com", "Computing");
+        Student bob = new Student("Bob", "bob@mail.com", "Computing");
+        alice.addSlot(new TimeSlot("Monday", 10, 12));
+        bob.addSlot(new TimeSlot("Monday", 11, 13));
+
+        // Act
+        int result = alice.countOverlappingSlots(bob);
+
+        // Assert
+        assertEquals(1, result);
+    }
+
+    @Test
+    void testBackToBackSlotsDoNotOverlap() {
+        // Arrange
+        Student alice = new Student("Alice", "alice@mail.com", "Computing");
+        Student bob = new Student("Bob", "bob@mail.com", "Computing");
+        alice.addSlot(new TimeSlot("Monday", 10, 12));
+        bob.addSlot(new TimeSlot("Monday", 12, 14));
+
+        // Act
+        int result = alice.countOverlappingSlots(bob);
+
+        // Assert
+        assertEquals(0, result);
+    }
+    
 }
