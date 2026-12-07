@@ -38,6 +38,8 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	private JButton acceptButton;
 	private JButton declineButton;
 	
+	private JButton partnersButton;
+	
 	public StudyUpGUI() {
 		super("StudyUp");
 		setSize(700, 520);
@@ -141,6 +143,12 @@ public class StudyUpGUI extends JFrame implements ActionListener{
         declineButton = new JButton("Decline Request");
         declineButton.addActionListener(this);
         responsePanel.add(declineButton);
+        
+        JPanel partnersPanel = new JPanel(new FlowLayout());
+        partnersButton = new JButton("View Study Partners");
+        partnersButton.addActionListener(this);
+        partnersPanel.add(partnersButton);
+        bottomPanel.add(partnersPanel);
         
         setVisible(true);
 	}
@@ -397,6 +405,14 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	        me.declineRequestFrom(from);
 	        JOptionPane.showMessageDialog(this, "Request from " + from.getName() + " declined.");
 	        profileArea.setText(me.getProfileText());
+	    }
+	    
+	    if (e.getSource() == partnersButton) {
+	        Student me = getSelectedStudent();
+	        if (me == null) {
+	            return;
+	        }
+	        profileArea.setText(me.getStudyPartnersText());
 	    }//next if from here
 	    		
 	    	}
