@@ -83,6 +83,9 @@ public class Student implements Serializable{
 	public void acceptRequestFrom(Student other) {
 	    incomingRequests.remove(other);
 	    other.sentRequests.remove(this);
+	    //fixing matching bug
+	    sentRequests.remove(other);
+	    other.incomingRequests.remove(this);
 	    connections.add(other);
 	    other.connections.add(this);
 	}
