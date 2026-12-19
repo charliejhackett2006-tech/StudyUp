@@ -189,5 +189,20 @@ public class StudentTest {
         // Assert
         assertEquals(0, result);
     }
+    @Test
+    void testFriendRequestsInBothDirections() {
+        // Arrange
+        Student alice = new Student("Alice", "alice@mail.com", "Computing");
+        Student bob = new Student("Bob", "bob@mail.com", "Computing");
+        alice.sendRequestTo(bob);
+        bob.sendRequestTo(alice);
+
+        // Act
+        bob.acceptRequestFrom(alice);
+
+        // Assert
+        assertEquals(0, alice.getIncomingRequests().size());
+        assertEquals(0, bob.getIncomingRequests().size());
+    }
     
 }
