@@ -39,9 +39,11 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	
 	private JButton partnersButton;
 	
+	private JButton demoButton;//adding students for demo
+	
 	public StudyUpGUI() {
 		super("StudyUp");
-		setSize(700, 520);
+		setSize(650, 620);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         
@@ -149,6 +151,12 @@ public class StudyUpGUI extends JFrame implements ActionListener{
         partnersPanel.add(partnersButton);
         bottomPanel.add(partnersPanel);
         
+        JPanel demoPanel = new JPanel(new FlowLayout());//demo students
+        demoButton = new JButton("Add Demo Students");
+        demoButton.addActionListener(this);
+        demoPanel.add(demoButton);
+        bottomPanel.add(demoPanel);
+        
         loadStudents();
         setVisible(true);
 	}
@@ -214,6 +222,29 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	    } catch (IOException | ClassNotFoundException ex) {
 	        ex.printStackTrace();
 	    }
+	}
+	
+	private void addDemoStudents() {//student demo
+	    String[][] demo = {
+	        {"Katie Hackett", "KatieH@gmail.com", "Computer Engineering"},
+	        {"James Conaty", "JamesC@hotmail.com", "Software Development"},
+	        {"Cameron McPhilips", "CMcPhilips@gmail.com", "Computer Engineering"},
+	        {"Francis Balmer", "FBalmer@gmail.com", "Electronic Engineering"}
+	    };
+
+	    for (String[] d : demo) {
+	        if (findByEmail(d[1]) == null) {
+	            Student s = new Student(d[0], d[1], d[2]);
+	            s.addModule("MATHS");
+	            s.addSlot(new TimeSlot("Monday", 10, 12));
+	            s.addSlot(new TimeSlot("Wednesday", 16, 19));
+	            s.addSlot(new TimeSlot("Sunday", 11, 14));
+	            studentList.add(s);
+	        }
+	    }
+
+	    refreshList();
+	    saveStudents();
 	}
 	
 	@Override
@@ -450,6 +481,8 @@ public class StudyUpGUI extends JFrame implements ActionListener{
 	            return;
 	        }
 	        profileArea.setText(me.getStudyPartnersText());
+	    }if (e.getSource() == demoButton) {
+	        addDemoStudents();
 	    }//next if from here
 	    		
 	    	}
