@@ -21,3 +21,4 @@ Tests are run from StudentTest.java run as JUnit test to see if the selected fea
 Theres no login or password protection.
 Modules are manually entered when should come from a list.
 Data is stored locally.
+Theres no way to edit or delete an account
